@@ -593,6 +593,57 @@ main {
   padding-left: 1.1rem;
 }
 
+/* A job with sub-roles spans the full row; sub-roles sit beside the main bullets. */
+.timeline-card--wide {
+  grid-column: 1 / -1;
+}
+
+.timeline-card--wide .timeline-card__body {
+  column-gap: 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.timeline-card__subrole {
+  border-left: 3px solid var(--sun);
+  margin-top: 1rem;
+  padding-left: 1.25rem;
+}
+
+.timeline-card__subrole[data-category="Creative"] {
+  border-color: var(--sky);
+}
+
+.timeline-card__subrole[data-category="Ministry"] {
+  border-color: var(--moss);
+}
+
+.timeline-card__subrole[data-category="Hospitality"] {
+  border-color: var(--coral);
+}
+
+.timeline-card__subrole-head {
+  align-items: baseline;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding-right: 0.85rem; /* line up with the category label in .timeline-card__top */
+}
+
+.timeline-card__subrole-head h4 {
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.timeline-card__subrole-head strong {
+  font-size: 0.86rem;
+}
+
+.timeline-card__subrole ul {
+  margin-top: 0.4rem;
+}
+
 .brand-identities {
   background: var(--ink);
   border-radius: 2rem;
@@ -1388,6 +1439,7 @@ main {
 
   .identity-grid,
   .timeline,
+  .timeline-card--wide .timeline-card__body,
   .portfolio-grid:not(.portfolio-grid--tri) {
     grid-template-columns: 1fr;
   }

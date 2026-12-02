@@ -15,33 +15,37 @@ type Experience = {
   dates: string;
   category: "Operations" | "Creative" | "Ministry" | "Hospitality";
   details: string[];
+  subroles?: {
+    role: string;
+    category: Experience["category"];
+    details: string[];
+  }[];
 };
 
 type ExperienceCategory = Experience["category"];
 
 const experiences: Experience[] = [
   {
-    role: "General Manager",
-    company: "Armadillo Safety Products",
-    location: "Decatur, AL",
-    dates: "Jan 2026 - Present",
-    category: "Operations",
-    details: [
-      "Overseeing <b>daily operations and managerial problem solving</b> for a safety products company.",
-      "Managing <b>stocking, shipping, developing inventory software, and optimizing workflow</b>.",
-      "<b>Country-wide marketing outreach</b> for new product launches and sales events.",
-    ],
-  },
-  {
-    role: "Marketing",
+    role: "Internal Systems Architect",
     company: "AMP Quality Energy Services",
     location: "Decatur, AL",
     dates: "Oct 2024 - Present",
-    category: "Creative",
+    category: "Operations",
     details: [
-      "Leading marketing initiatives including <b>advertisements, signage, banners, and logo creation</b>.",
-      "Managing the <b>executive calendar and time management</b> for the company CEO.",
-      "Producing graphic materials that reinforce <b>brand identity across platforms</b>.",
+      "Designing and building the <b>internal software and systems</b> the company runs on day to day.",
+      "Developing tools for <b>inventory, scheduling, and workflow</b> that keep operations organized.",
+      "Connecting <b>business tools and data</b> so teams work from one source of truth.",
+    ],
+    subroles: [
+      {
+        role: "Marketing",
+        category: "Creative",
+        details: [
+          "Leading marketing initiatives including <b>advertisements, signage, banners, and logo creation</b>.",
+          "Managing the <b>executive calendar and time management</b> for the company CEO.",
+          "Producing graphic materials that reinforce <b>brand identity across platforms</b>.",
+        ],
+      },
     ],
   },
   {
@@ -124,7 +128,11 @@ export default function Home() {
       return experiences;
     }
 
-    return experiences.filter((experience) => experience.category === activeCategory);
+    return experiences.filter(
+      (experience) =>
+        experience.category === activeCategory ||
+        experience.subroles?.some((subrole) => subrole.category === activeCategory),
+    );
   }, [activeCategory]);
 
   return (
@@ -185,7 +193,7 @@ export default function Home() {
         <h3>
           Versatile leader with a B.S. in Industrial and Organizational
           Psychology from Troy University. Known for bringing structure and
-          creativity together, whether managing a safety products company,
+          creativity together, whether architecting internal systems,
           directing a Sunday service, designing brand materials, or building
           community across cultures.
         </h3>
@@ -223,7 +231,14 @@ export default function Home() {
 
         <div className="timeline">
           {visibleExperience.map((experience) => (
-            <article className="timeline-card" key={`${experience.role}-${experience.company}`}>
+            <article
+              className={
+                experience.subroles?.length
+                  ? "timeline-card timeline-card--wide"
+                  : "timeline-card"
+              }
+              key={`${experience.role}-${experience.company}`}
+            >
               <div className="timeline-card__top" data-category={experience.category}>
                 <span>{experience.dates}</span>
                 <strong>{experience.category}</strong>
@@ -232,14 +247,36 @@ export default function Home() {
               <p>
                 {experience.company} / {experience.location}
               </p>
-              <ul>
-                {experience.details.map((detail, detailIndex) => (
-                  <li
-                    key={`${experience.role}-${experience.company}-${detailIndex}`}
-                    dangerouslySetInnerHTML={{ __html: detail }}
-                  />
+              <div className="timeline-card__body">
+                <ul>
+                  {experience.details.map((detail, detailIndex) => (
+                    <li
+                      key={`${experience.role}-${experience.company}-${detailIndex}`}
+                      dangerouslySetInnerHTML={{ __html: detail }}
+                    />
+                  ))}
+                </ul>
+                {experience.subroles?.map((subrole) => (
+                  <div
+                    className="timeline-card__subrole"
+                    data-category={subrole.category}
+                    key={subrole.role}
+                  >
+                    <div className="timeline-card__subrole-head">
+                      <h4>{subrole.role}</h4>
+                      <strong>{subrole.category}</strong>
+                    </div>
+                    <ul>
+                      {subrole.details.map((detail, detailIndex) => (
+                        <li
+                          key={`${subrole.role}-${detailIndex}`}
+                          dangerouslySetInnerHTML={{ __html: detail }}
+                        />
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </article>
           ))}
         </div>
